@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Resource Vault | Dr. Johnna</title>
+  <meta name="description" content="The platforms, apps, and tools Dr. Johnna actually uses to run her business. Curated for founders building lean." />
+
+  <!-- Fonts: same stack as the AI Resource Vault for visual consistency. -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ------------------------------------------------------------------
+       BASE + DESIGN TOKENS
+       Dark vault palette. Gold (--accent) for primary highlights,
+       teal-green (--accent2) for the featured floating badge.
+    ------------------------------------------------------------------ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f0e;
+      --surface: #181816;
+      --card: #1e1e1b;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f0ede8;
+      --muted: #8a8780;
+      --accent: #c8b87a;   /* gold */
+      --accent2: #7ec8a0;  /* teal-green */
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', sans-serif;
+      --font-switzer: 'Switzer', 'DM Sans', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ------------------------------------------------------------------
+       TOP NAV (sticky)
+    ------------------------------------------------------------------ */
+    .topnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 56px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topnav-brand {
+      font-family: var(--font-switzer);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .topnav-brand:hover { opacity: 0.7; }
+    .topnav-cta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent);
+      color: #0f0f0e;
+      padding: 7px 18px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: var(--font-switzer);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .topnav-cta:hover { opacity: 0.85; }
+
+    /* ------------------------------------------------------------------
+       HERO
+    ------------------------------------------------------------------ */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 2rem 72px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    /* Soft glowing accents in the hero corners. */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(200, 184, 122, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(126, 200, 160, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-switzer);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--font-switzer);
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .search-wrap {
+      position: relative;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 18px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      width: 18px; height: 18px;
+      pointer-events: none;
+    }
+    .search-wrap input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 13px 20px 13px 48px;
+      font-size: 0.95rem;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-wrap input::placeholder { color: var(--muted); }
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 184, 122, 0.1);
+    }
+
+    /* ------------------------------------------------------------------
+       CATEGORY FILTERS (pill buttons)
+    ------------------------------------------------------------------ */
+    .filters {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 2rem;
+      background: var(--bg);
+    }
+    .filters-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f0f0e;
+      font-weight: 500;
+    }
+
+    /* ------------------------------------------------------------------
+       GRID + COUNT META
+    ------------------------------------------------------------------ */
+    .grid-section { padding: 40px 2rem 60px; flex: 1; }
+    .grid-meta {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .grid-meta span { color: var(--text); font-weight: 500; }
+    .tool-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    /* ------------------------------------------------------------------
+       TOOL CARD
+    ------------------------------------------------------------------ */
+    .tool-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .tool-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(200, 184, 122, 0.3);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Floating "Featured" badge, top-right of the card. */
+    .feat-badge {
+      position: absolute;
+      top: -10px; right: 14px;
+      background: var(--accent2);
+      color: #0f0f0e;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .card-icon {
+      width: 42px; height: 42px;
+      background: var(--surface);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .card-icon svg { width: 20px; height: 20px; }
+    .card-arrow { color: var(--muted); transition: all 0.2s; }
+    .tool-card:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+    .card-arrow svg { width: 16px; height: 16px; }
+
+    .card-name {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--muted);
+      flex-grow: 1;
+      margin-bottom: 14px;
+    }
+
+    /* Bottom pill row: category + optional "Dr. J uses this" pill. */
+    .card-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .card-cat {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 3px 11px;
+      border-radius: 100px;
+      font-size: 0.73rem;
+    }
+    .card-uses {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(126, 200, 160, 0.12);
+      border: 1px solid rgba(126, 200, 160, 0.35);
+      color: var(--accent2);
+      padding: 3px 11px;
+      border-radius: 100px;
+      font-size: 0.73rem;
+      font-weight: 500;
+    }
+    .card-uses svg { width: 11px; height: 11px; }
+
+    /* Italic accent-colored tip below a thin divider. */
+    .card-insight {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--accent);
+    }
+
+    /* ------------------------------------------------------------------
+       EMPTY STATE
+    ------------------------------------------------------------------ */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+    .empty-state .hint {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--accent);
+      margin-top: 8px;
+    }
+
+    /* ------------------------------------------------------------------
+       FOOTER
+    ------------------------------------------------------------------ */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 40px 2rem;
+      text-align: center;
+    }
+    .footer-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 14px;
+    }
+    .footer-quote:hover { opacity: 0.8; text-decoration: underline; }
+    .footer-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 16px;
+      line-height: 1.6;
+    }
+    .footer-credit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .footer-credit a {
+      color: var(--text);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .footer-credit a:hover { text-decoration: underline; }
+    .footer-disclosure {
+      margin-top: 14px;
+      font-size: 0.73rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+    .footer-copy { margin-top: 14px; font-size: 0.73rem; color: #555; }
+
+    /* ------------------------------------------------------------------
+       MOBILE
+    ------------------------------------------------------------------ */
+    @media (max-width: 640px) {
+      .topnav { padding: 0 1rem; }
+      .topnav-brand { font-size: 0.85rem; }
+      .hero { padding: 52px 1.25rem 44px; }
+      .filters { padding: 14px 1rem; }
+      .grid-section { padding: 28px 1rem 48px; }
+      .tool-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <a href="https://www.doctorjohnna.com/" target="_blank" rel="noopener noreferrer" class="topnav-brand">
+      Dr. Johnna | Tech Resource Vault
+    </a>
+    <a href="https://www.doctorjohnna.com/" target="_blank" rel="noopener noreferrer" class="topnav-cta">
+      Visit Main Site
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/>
+      </svg>
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow"><em>The budget friendly tech stack for entrepreneurs.</em></p>
+    <h1>Tech Resource Vault</h1>
+    <p class="hero-sub">Tools curated by Dr. Johnna to help you build a stand-out brand and business with clarity and ease.</p>
+    <div class="search-wrap">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/>
+        <path stroke-linecap="round" d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search for tools..." />
+    </div>
+  </section>
+
+  <!-- CATEGORY FILTERS (rendered by JS) -->
+  <div class="filters">
+    <div class="filters-inner" id="filterButtons"></div>
+  </div>
+
+  <!-- TOOL GRID (rendered by JS) -->
+  <section class="grid-section">
+    <div class="grid-meta">Showing <span id="toolCount">0</span> tools</div>
+    <div class="tool-grid" id="toolGrid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="https://www.doctorjohnna.com/" target="_blank" rel="noopener noreferrer" class="footer-quote">
+      "The right stack saves your time and your energy."
+    </a>
+    <p class="footer-desc">Each tool here has earned its place in my own business. Some links are affiliate links, marked clearly, that help support this free vault.</p>
+    <div class="footer-credit">
+      <span>Curated by</span>
+      <a href="https://www.doctorjohnna.com/" target="_blank" rel="noopener noreferrer">Dr. Johnna</a>
+    </div>
+    <p class="footer-disclosure">Affiliate disclosure: some links earn me a small commission at no extra cost to you. I only recommend tools I use or trust.</p>
+    <p class="footer-copy">© <span id="year"></span> Dr. Johnna. All rights reserved.</p>
+  </footer>
+
+<script>
+  // Set the current year in the footer.
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ------------------------------------------------------------------
+  // TOOL DATA
+  // Each tool object:
+  //   id           unique identifier
+  //   name         tool name shown on the card
+  //   description  one-line summary
+  //   url          where the card links to (affiliate links are marked in tip)
+  //   category     must match one of the categories array entries
+  //   featured     optional boolean -> shows the floating "★ Featured" badge
+  //   tip          optional string  -> italic note at the bottom of the card
+  //   drJohnnaUses optional boolean -> shows the inline "Dr. J uses this" pill
+  // ------------------------------------------------------------------
+  var tools = [
+    // CRM
+    { id:"systeme", name:"Systeme.io", category:"CRM", extraCategories:["Website Builders","Storefronts"], featured:true, drJohnnaUses:true,
+      url:"https://systeme.io/?sa=sa00373043805eda45414b68c1939ee60132c760ab",
+      description:"All-in-one platform for funnels, email marketing, websites, courses, and digital product checkout.",
+      tip:"Start for free with my affiliate link." },
+    { id:"pixieset", name:"Pixieset", category:"CRM", drJohnnaUses:true,
+      url:"https://pixieset.com/ref/PGRNosjW6K",
+      description:"Client galleries and CRM perfect for photographers and creatives.",
+      tip:"Great for photographers to deliver client galleries beautifully." },
+    { id:"thrivecart", name:"ThriveCart", category:"CRM",
+      url:"https://thrivecart.com/",
+      description:"High-converting checkout pages and cart platform for digital products.",
+      tip:"One-time payment for lifetime access." },
+    { id:"freshbooks", name:"Freshbooks", category:"CRM",
+      url:"https://www.freshbooks.com/",
+      description:"Invoicing and accounting software designed for small business owners.",
+      tip:"Perfect for freelancers who need simple invoicing." },
+    { id:"honeybook", name:"HoneyBook", category:"CRM",
+      url:"https://www.honeybook.com/",
+      description:"Client management platform built for creative entrepreneurs.",
+      tip:"Ideal for service-based creative businesses." },
+    { id:"kosmo", name:"Kosmo", category:"CRM",
+      url:"https://www.kosmo.io/",
+      description:"Free CRM and project management for freelancers and small teams.",
+      tip:"Budget-friendly option for getting started." },
+    { id:"gohighlevel", name:"GoHighLevel", category:"CRM",
+      url:"https://www.gohighlevel.com/",
+      description:"All-in-one sales and marketing platform with CRM, funnels, and automation.",
+      tip:"Powerful platform for agencies and marketers." },
+
+    // Payments
+    { id:"paypal", name:"PayPal", category:"Payments",
+      url:"https://www.paypal.com/",
+      description:"Trusted payment processing to accept payments from customers worldwide." },
+    { id:"stripe", name:"Stripe", category:"Payments",
+      url:"https://stripe.com/",
+      description:"Developer-friendly payment processing with powerful APIs and integrations." },
+    { id:"remitly", name:"Remitly", category:"Payments",
+      url:"https://www.remitly.com/",
+      description:"Fast, reliable international money transfers at great rates.",
+      tip:"Great for sending money internationally to family or vendors." },
+    { id:"wise", name:"Wise", category:"Payments",
+      url:"https://wise.com/",
+      description:"Send and receive money internationally with low fees and real exchange rates.",
+      tip:"Best rates for international payments. No hidden fees." },
+
+    // Website Builders
+    { id:"squarespace", name:"Squarespace", category:"Website Builders",
+      url:"https://www.squarespace.com/",
+      description:"Beautiful, designer-quality websites with stunning templates.",
+      tip:"Best for portfolio and aesthetic-focused sites." },
+    { id:"wix", name:"Wix", category:"Website Builders",
+      url:"https://www.wix.com/",
+      description:"Drag-and-drop website builder with tons of templates and apps.",
+      tip:"Great flexibility for beginners." },
+    { id:"wordpress", name:"WordPress", category:"Website Builders",
+      url:"https://wordpress.com/",
+      description:"The world's most popular website platform with endless customization.",
+      tip:"Most flexible option. Powers 40% of the web." },
+    { id:"carrd", name:"Carrd", category:"Website Builders",
+      url:"https://carrd.co/",
+      description:"Simple, free, one-page websites for almost anything.",
+      tip:"Perfect for link-in-bio and simple landing pages." },
+
+    // Storefronts
+    { id:"printful", name:"Printful", category:"Storefronts", featured:true, drJohnnaUses:true,
+      url:"https://www.printful.com/give-5-get-5/PKKD6A",
+      description:"Print-on-demand dropshipping for custom merchandise and products.",
+      tip:"Get $5 off with my referral link." },
+    { id:"shopify", name:"Shopify", category:"Storefronts",
+      url:"https://www.shopify.com/",
+      description:"The leading e-commerce platform for online stores of all sizes.",
+      tip:"Industry standard for serious e-commerce." },
+    { id:"redbubble", name:"Redbubble", category:"Storefronts", drJohnnaUses:true,
+      url:"https://www.redbubble.com/",
+      description:"Sell your designs on products without handling inventory.",
+      tip:"Great for artists to sell custom designs easily." },
+    { id:"bigcartel", name:"Big Cartel", category:"Storefronts",
+      url:"https://www.bigcartel.com/",
+      description:"Simple, artist-friendly e-commerce for makers and creatives.",
+      tip:"Free plan available for up to 5 products." },
+    { id:"gumroad", name:"Gumroad", category:"Storefronts",
+      url:"https://gumroad.com/",
+      description:"Sell digital products directly to your audience with ease.",
+      tip:"Perfect for creators selling digital downloads." },
+    { id:"stan", name:"Stan Store", category:"Storefronts",
+      url:"https://www.stan.store/",
+      description:"All-in-one creator store for digital products and bookings.",
+      tip:"Built specifically for content creators." },
+
+    // Podcast
+    { id:"riverside", name:"Riverside.fm", category:"Podcast", featured:true, drJohnnaUses:true,
+      url:"https://www.riverside.fm/?utm_campaign=campaign_5&utm_medium=affiliate&utm_source=rewardful&via=johnna",
+      description:"Studio-quality podcast and video recording with remote guests.",
+      tip:"Start for free with my affiliate link. Pro-quality podcasts." },
+    { id:"streamyard", name:"StreamYard", category:"Podcast",
+      url:"https://streamyard.com/",
+      description:"Easy live streaming to YouTube, LinkedIn, Facebook and more.",
+      tip:"Great for going live on multiple platforms." },
+    { id:"anchor", name:"Spotify for Podcasters", category:"Podcast",
+      url:"https://podcasters.spotify.com/",
+      description:"Free podcast hosting and distribution to all major platforms.",
+      tip:"Completely free to host and distribute your podcast." },
+    { id:"buzzsprout", name:"Buzzsprout", category:"Podcast",
+      url:"https://www.buzzsprout.com/",
+      description:"Easy podcast hosting with powerful analytics and promotion tools.",
+      tip:"Great support and easy-to-use interface." },
+
+    // Branding
+    { id:"canva", name:"Canva", category:"Branding", featured:true, drJohnnaUses:true,
+      url:"https://www.canva.com/",
+      description:"Create stunning graphics, presentations, and social media content.",
+      tip:"My go-to for all design work. Build your brand kit here." },
+    { id:"adobe-express", name:"Adobe Express", category:"Branding",
+      url:"https://www.adobe.com/express/",
+      description:"Quick and easy design tool for social media and marketing materials.",
+      tip:"Great alternative with Adobe's design power." },
+    { id:"namelix", name:"Namelix", category:"Branding",
+      url:"https://namelix.com/",
+      description:"AI-powered brand name generator with logo suggestions.",
+      tip:"Get creative name ideas instantly." },
+    { id:"namesnack", name:"Namesnack", category:"Branding",
+      url:"https://www.namesnack.com/",
+      description:"Free business name generator powered by AI.",
+      tip:"Check domain availability while you brainstorm." },
+    { id:"trademark-search", name:"USPTO Trademark Search", category:"Branding",
+      url:"https://tmsearch.uspto.gov/search/search-information",
+      description:"Official trademark search to protect your brand name.",
+      tip:"Always search before committing to a brand name." },
+    { id:"namecheap", name:"Namecheap", category:"Branding",
+      url:"https://www.namecheap.com/",
+      description:"Affordable domain registration and web hosting.",
+      tip:"Often has the best prices for domains." },
+    { id:"cloudflare", name:"Cloudflare", category:"Branding",
+      url:"https://www.cloudflare.com/",
+      description:"Domain registration with security and performance features.",
+      tip:"At-cost domain pricing. No markup." },
+    { id:"godaddy", name:"GoDaddy", category:"Branding",
+      url:"https://www.godaddy.com/",
+      description:"Popular domain registrar and web hosting provider." },
+    { id:"coolors", name:"Coolors", category:"Branding",
+      url:"https://coolors.co/",
+      description:"Generate beautiful color palettes for your brand.",
+      tip:"Export palettes directly for use in design tools." },
+    { id:"fontpair", name:"Font Pair", category:"Branding",
+      url:"https://www.fontpair.co/",
+      description:"Find the perfect font combinations for your brand.",
+      tip:"Curated typography pairings that work beautifully together." },
+
+    // Video
+    { id:"captions-ai", name:"Captions AI", category:"Video", featured:true,
+      url:"https://www.captions.ai/",
+      description:"Auto-generate subtitles, avatars, voiceovers, and edit videos with AI.",
+      tip:"Game-changer for social media video content." },
+    { id:"descript", name:"Descript", category:"Video", featured:true,
+      url:"https://descript.com/",
+      description:"Edit videos and podcasts like a document. Just delete the text.",
+      tip:"Revolutionary editing. Just edit the transcript." },
+    { id:"opus-pro", name:"Opus Pro", category:"Video",
+      url:"https://www.opus.pro/",
+      description:"Turn long videos into viral short clips with AI captions.",
+      tip:"Perfect for repurposing podcast content for social media." },
+    { id:"loom", name:"Loom", category:"Video",
+      url:"https://www.loom.com/",
+      description:"Quick screen recording for video messages and tutorials.",
+      tip:"Great for async communication and course content." },
+    { id:"adobe-podcast", name:"Adobe Podcast", category:"Video",
+      url:"https://podcast.adobe.com/",
+      description:"AI-powered audio enhancement for podcast-quality sound.",
+      tip:"Make any recording sound like a professional studio." },
+    { id:"gling", name:"Gling", category:"Video", featured:true, drJohnnaUses:true,
+      url:"https://gling.ai/?via=johnna",
+      description:"AI video editor that removes silences and filler words automatically.",
+      tip:"Amazing for YouTube editing. Affiliate link." },
+    { id:"capcut", name:"CapCut", category:"Video",
+      url:"https://www.capcut.com/",
+      description:"Free, powerful video editor with trending effects and templates.",
+      tip:"TikTok's editor of choice. Packed with features." },
+
+    // Social Media
+    { id:"buffer", name:"Buffer", category:"Social Media", featured:true,
+      url:"https://buffer.com/",
+      description:"Schedule and manage social media posts across all platforms.",
+      tip:"Most affordable option for social media scheduling." },
+    { id:"meta-business", name:"Meta Business Suite", category:"Social Media",
+      url:"https://business.facebook.com/",
+      description:"Free scheduling and management for Facebook and Instagram.",
+      tip:"Free built-in tool from Meta. Don't overlook it." },
+    { id:"later", name:"Later", category:"Social Media",
+      url:"https://later.com/",
+      description:"Visual social media planner with link-in-bio features.",
+      tip:"Great visual calendar for Instagram planning." },
+    { id:"hootsuite", name:"Hootsuite", category:"Social Media",
+      url:"https://www.hootsuite.com/",
+      description:"Enterprise-grade social media management platform.",
+      tip:"Powerful analytics and team collaboration." },
+    { id:"linktree", name:"Linktree", category:"Social Media",
+      url:"https://linktr.ee/",
+      description:"One link to share all your important content and links.",
+      tip:"The original link-in-bio solution." },
+    { id:"metricool", name:"Metricool", category:"Social Media",
+      url:"https://metricool.com/",
+      description:"All-in-one social media analytics, scheduling, and reporting tool.",
+      tip:"Great analytics and competitor tracking features." },
+
+    // Productivity
+    { id:"opal", name:"Opal", category:"Productivity", featured:true,
+      url:"https://www.opal.so/",
+      description:"Screen time management app for iPhone and Mac focus.",
+      tip:"Block distracting apps and stay focused on what matters." },
+    { id:"one-sec", name:"One Sec", category:"Productivity",
+      url:"https://one-sec.app/",
+      description:"Add friction to opening distracting apps on your phone.",
+      tip:"The pause helps you make intentional choices." },
+    { id:"forest", name:"Forest", category:"Productivity",
+      url:"https://forestapp.cc/",
+      description:"Stay focused by growing virtual trees. Leave and they die.",
+      tip:"Gamify your focus time and plant real trees." },
+    { id:"notion", name:"Notion", category:"Productivity",
+      url:"https://www.notion.so/",
+      description:"All-in-one workspace for notes, docs, and project management.",
+      tip:"Incredibly flexible for any workflow you can imagine." },
+    { id:"todoist", name:"Todoist", category:"Productivity",
+      url:"https://todoist.com/",
+      description:"Simple, powerful task management to organize your life.",
+      tip:"Clean interface that helps you focus on tasks." },
+    { id:"calendly", name:"Calendly", category:"Productivity",
+      url:"https://calendly.com/",
+      description:"Automated scheduling without the back-and-forth emails.",
+      tip:"Essential for booking client calls and meetings." },
+    { id:"zoom", name:"Zoom", category:"Productivity",
+      url:"https://zoom.us/",
+      description:"Video conferencing for meetings, webinars, and events.",
+      tip:"The standard for professional video calls." },
+
+    // Community
+    { id:"skool", name:"Skool", category:"Community", featured:true, drJohnnaUses:true,
+      url:"https://www.skool.com/signup?ref=38d9ac76fc7b44038cfe167a320eef0f",
+      description:"Build and monetize your community with courses and discussions.",
+      tip:"Amazing platform for paid communities. Use my link to join." },
+    { id:"circle", name:"Circle", category:"Community",
+      url:"https://circle.so/",
+      description:"Modern community platform for creators and brands.",
+      tip:"Professional community features with great design." },
+    { id:"discord", name:"Discord", category:"Community",
+      url:"https://discord.com/",
+      description:"Free community platform with chat, voice, and video.",
+      tip:"Great for engaged, active communities." },
+    { id:"slack", name:"Slack", category:"Community",
+      url:"https://slack.com/",
+      description:"Team communication and collaboration platform.",
+      tip:"Best for professional team communication." }
+  ];
+
+  // Categories shown as filter pills, in display order.
+  var categories = [
+    "All Tools",
+    "CRM",
+    "Payments",
+    "Website Builders",
+    "Storefronts",
+    "Podcast",
+    "Branding",
+    "Video",
+    "Social Media",
+    "Productivity",
+    "Community"
+  ];
+
+  // App state.
+  var activeCategory = "All Tools";
+  var searchQuery = "";
+
+  // Returns tools matching the current search + category, with featured first.
+  function getFiltered() {
+    var q = searchQuery.toLowerCase();
+    return tools
+      .filter(function (t) {
+        // A tool can belong to multiple categories (e.g. Systeme.io).
+        var allCats = [t.category].concat(t.extraCategories || []);
+        var matchSearch = !q
+          || t.name.toLowerCase().indexOf(q) > -1
+          || t.description.toLowerCase().indexOf(q) > -1
+          || allCats.some(function (c) { return c.toLowerCase().indexOf(q) > -1; });
+        var matchCat = activeCategory === "All Tools" || allCats.indexOf(activeCategory) > -1;
+        return matchSearch && matchCat;
+      })
+      .sort(function (a, b) {
+        // Featured first, then leave the original order.
+        if (a.featured && !b.featured) return -1;
+        if (!a.featured && b.featured) return 1;
+        return 0;
+      });
+  }
+
+  // Renders the row of category filter buttons. Re-rendered when active changes.
+  function renderFilters() {
+    var container = document.getElementById('filterButtons');
+    container.innerHTML = categories.map(function (cat) {
+      var activeClass = cat === activeCategory ? ' active' : '';
+      return '<button class="filter-btn' + activeClass + '" data-cat="' + cat + '">' + cat + '</button>';
+    }).join('');
+    container.querySelectorAll('.filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCategory = btn.getAttribute('data-cat');
+        renderFilters();
+        renderGrid();
+      });
+    });
+  }
+
+  // Escape user-facing strings before injecting into innerHTML.
+  // (Defensive: tool data is hand-curated, but safe-by-default.)
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // Renders the tool grid based on the current filter state.
+  function renderGrid() {
+    var filtered = getFiltered();
+    var grid = document.getElementById('toolGrid');
+    document.getElementById('toolCount').textContent = filtered.length;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div class="empty-state">'
+        + '<p>No tools found matching your search.</p>'
+        + '<p class="hint">Try a different keyword or category.</p>'
+        + '</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(function (tool) {
+      var featuredBadge = tool.featured
+        ? '<div class="feat-badge">★ Featured</div>'
+        : '';
+
+      var usesPill = tool.drJohnnaUses
+        ? '<span class="card-uses">'
+            + '<svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">'
+              + '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>'
+            + '</svg>'
+            + 'Dr. J uses this'
+          + '</span>'
+        : '';
+
+      var tipBlock = tool.tip
+        ? '<div class="card-insight">' + escapeHtml(tool.tip) + '</div>'
+        : '';
+
+      return '<a href="' + tool.url + '" target="_blank" rel="noopener noreferrer" class="tool-card">'
+        + featuredBadge
+        + '<div class="card-top">'
+          // Card icon: 4-square grid (suggests a "vault" of tools).
+          + '<div class="card-icon">'
+            + '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">'
+              + '<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>'
+            + '</svg>'
+          + '</div>'
+          // Hover-animated arrow icon.
+          + '<div class="card-arrow">'
+            + '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">'
+              + '<path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/>'
+            + '</svg>'
+          + '</div>'
+        + '</div>'
+        + '<div class="card-name">' + escapeHtml(tool.name) + '</div>'
+        + '<div class="card-desc">' + escapeHtml(tool.description) + '</div>'
+        + '<div class="card-pills">'
+          // Render the primary category plus any extras as separate pills.
+          + [tool.category].concat(tool.extraCategories || []).map(function (c) {
+              return '<span class="card-cat">' + escapeHtml(c) + '</span>';
+            }).join('')
+          + usesPill
+        + '</div>'
+        + tipBlock
+      + '</a>';
+    }).join('');
+  }
+
+  // Live-search the grid as the user types.
+  document.getElementById('searchInput').addEventListener('input', function (e) {
+    searchQuery = e.target.value;
+    renderGrid();
+  });
+
+  // Initial render.
+  renderFilters();
+  renderGrid();
+</script>
+</body>
+</html>
